@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer"></div>
+    <div id="modalContainer"></div>
+
+    <!-- Main Layout -->
+    <div class="app-container">
+
+        <!-- Sidebar -->
+<aside class="sidebar">
+
+    <!-- Logo -->
+    <div class="logo">
+        <i class="fa-solid fa-list-check"></i>
+        <h2>TaskFlow</h2>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+
+        <a href="#" class="nav-link active" data-page="dashboard">
+            <i class="fa-solid fa-table-columns"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="#" class="nav-link" data-page="tasks">
+            <i class="fa-solid fa-list"></i>
+            <span>My Tasks</span>
+        </a>
+
+        <a href="#" class="nav-link" data-page="important">
+            <i class="fa-solid fa-star"></i>
+            <span>Important</span>
+        </a>
+
+        <a href="#" class="nav-link" data-page="today">
+            <i class="fa-solid fa-calendar-day"></i>
+            <span>Today</span>
+        </a>
+
+        <a href="#" class="nav-link" data-page="settings">
+            <i class="fa-solid fa-gear"></i>
+            <span>Settings</span>
+        </a>
+
+    </nav>
+
+    <!-- User Profile -->
+    <div class="sidebar-footer">
+
+        <div class="user-profile">
+
+            <div class="user-avatar">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div class="user-info">
+                <h4>Welcome!</h4>
+                <p>Stay Productive 🚀</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</aside>
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="top-bar">
+
+                <div>
+
+                    <h1 id="greeting">Good Morning 👋</h1>
+
+                    <p>Stay organized. Stay productive.</p>
+
+                </div>
+
+                <button id="themeToggle">
+
+                    <i class="fa-solid fa-moon"></i>
+
+                </button>
+
+            </header>
+
+            <!-- Dashboard -->
+            <section class="stats">
+
+                <div class="stat-card">
+
+                    <i class="fa-solid fa-list"></i>
+
+                    <h2 id="totalTasks">0</h2>
+
+                    <p>Total Tasks</p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <h2 id="completedTasks">0</h2>
+
+                    <p>Completed</p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <i class="fa-solid fa-clock"></i>
+
+                    <h2 id="pendingTasks">0</h2>
+
+                    <p>Pending</p>
+
+                </div>
+
+            </section>
+
+            <!-- Progress -->
+            <section class="progress-card">
+
+                <div class="progress-info">
+
+                    <span>Overall Progress</span>
+
+                    <span id="progressPercent">0%</span>
+
+                </div>
+
+                <div class="progress-bar">
+
+                    <div class="progress"></div>
+
+                </div>
+
+            </section>
+
+            <!-- Task Form -->
+            <section class="task-form">
+
+                <h2>Add New Task</h2>
+
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="What needs to be done?"
+                >
+
+                <div class="input-row">
+
+                    <input type="date" id="taskDate">
+
+                    <input type="time" id="taskTime">
+
+                    <select id="taskPriority">
+
+                        <option value="High">🔴 High</option>
+
+                        <option value="Medium">🟡 Medium</option>
+
+                        <option value="Low" selected>🟢 Low</option>
+
+                    </select>
+
+                </div>
+
+                <button id="addTaskBtn">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Add Task
+
+                </button>
+
+            </section>
+
+            <!-- Search & Filter -->
+            <section class="toolbar">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search tasks..."
+                >
+
+                <div class="filters">
+
+                    <button class="filter-btn active" data-filter="all">
+                        All
+                    </button>
+
+                    <button class="filter-btn" data-filter="pending">
+                        Pending
+                    </button>
+
+                    <button class="filter-btn" data-filter="completed">
+                        Completed
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- Tasks -->
+            <section class="task-section">
+
+    <h2>My Tasks</h2>
+
+    <div id="taskList"></div>
+
+</section>
+
+            <!-- Empty State -->
+            <div class="empty-state">
+
+                <i class="fa-solid fa-clipboard-list"></i>
+
+                <h2>No Tasks Yet</h2>
+
+                <p>Add your first task and start being productive.</p>
+
+            </div>
+
+        </main>
+        <footer class="footer">
+    <p>TaskFlow © 2026 | Built with ❤️ using HTML, CSS & JavaScript</p>
+</footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
